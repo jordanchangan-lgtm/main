@@ -20,11 +20,11 @@ window.SP_SHOP = {
      Shown once to each visitor in a pop-up, and in the announcement bar.
      "Order now" adds the code to the Shopify checkout automatically.
      Shopify itself enforces the limit: create the code in Shopify admin →
-     Discounts (Percentage 20, "Limit number of times this discount can be used
+     Discounts (Percentage 10, "Limit number of times this discount can be used
      in total" = 20, "Limit to one use per customer").
      The live "codes left" count comes from /api/offer (tools/_worker.js);
      without it the offer shows without a count. Set active: false to end it. */
-  offer: { active: true, code: "PLANET20", percent: 20, limit: 20 },
+  offer: { active: true, code: "PLANET20", percent: 10, limit: 20 },
 
   /* ---------- Hero ----------
      The landing hero is assets/img/ai/hero.jpg (desktop) and hero-m.jpg (phones);
@@ -161,7 +161,7 @@ window.SP_SHOP = {
       desc: { ar: "غسول البرقوق الأخضر لتنظيف لطيف، وواقي الشمس بالأرز والبروبيوتيك لحماية يومية بلا أثر أبيض. الخطوتان اللتان لا يستغني عنهما أي روتين.", en: "The Green Plum Cleanser for a gentle wash and Relief Sun: Rice + Probiotics for everyday protection with no white cast: the two steps every routine needs." },
       key: { ar: "Beauty of Joseon · قطعتان", en: "Beauty of Joseon · 2 pieces" },
       how: { ar: "الغسول صباحًا ومساءً، والواقي كآخر خطوة كل صباح.", en: "Cleanser morning and night; sunscreen as the last morning step." },
-      price: 22, compareAt: 26,
+      price: 22, compareAt: 25,
       image: "assets/img/ai/bundle-1.jpg",
       hover: "assets/img/ai/sun.jpg",
       gallery: ["assets/img/ai/bundle-1.jpg", "assets/img/ai/sun.jpg", "assets/img/ai/cleanser.jpg"]
@@ -177,7 +177,7 @@ window.SP_SHOP = {
       desc: { ar: "بخاخ الكريم ٣٤٥ لترطيب وتهدئة البشرة في أي وقت، مع واقي الشمس بالأرز والبروبيوتيك لحمايتها كل صباح.", en: "The 345 Relief Cream Mist to hydrate and calm skin at any time, with Relief Sun: Rice + Probiotics to protect it every morning." },
       key: { ar: "Dr. Althea · Beauty of Joseon · قطعتان", en: "Dr. Althea · Beauty of Joseon · 2 pieces" },
       how: { ar: "رشّي البخاخ متى احتجتِ، وضعي الواقي كل صباح.", en: "Mist whenever skin needs it; sunscreen every morning." },
-      price: 22, compareAt: 28,
+      price: 22, compareAt: 27,
       image: "assets/img/ai/bundle-3.jpg",
       hover: "assets/img/ai/mist.jpg",
       gallery: ["assets/img/ai/bundle-3.jpg", "assets/img/ai/mist.jpg", "assets/img/ai/sun.jpg"]
@@ -193,7 +193,7 @@ window.SP_SHOP = {
       desc: { ar: "نظّفي بغسول البرقوق الأخضر، وفتّحي ووحّدي لون البشرة بكريم ٣٤٥، واحميها بواقي الشمس بالأرز والبروبيوتيك.", en: "Cleanse with the Green Plum Cleanser, brighten and even out tone with the 345 Whitening Cream, and protect with Relief Sun: Rice + Probiotics." },
       key: { ar: "Dr. Althea · Beauty of Joseon · ٣ قطع", en: "Dr. Althea · Beauty of Joseon · 3 pieces" },
       how: { ar: "غسول، ثم كريم، ثم واقي الشمس صباحًا.", en: "Cleanser, then cream, then sunscreen in the morning." },
-      price: 29, compareAt: 35.5,
+      price: 29, compareAt: 34,
       image: "assets/img/ai/bundle-2.jpg",
       hover: "assets/img/ai/cream.jpg",
       gallery: ["assets/img/ai/bundle-2.jpg", "assets/img/ai/cleanser.jpg", "assets/img/ai/cream.jpg", "assets/img/ai/sun.jpg"]
@@ -210,7 +210,7 @@ window.SP_SHOP = {
       desc: { ar: "الروتين الكامل في علبة واحدة مغلّفة كهدية: غسول البرقوق الأخضر، وبخاخ الكريم ٣٤٥، وكريم ٣٤٥ للتفتيح، وواقي الشمس بالأرز والبروبيوتيك.", en: "The whole routine in one gift-wrapped box: the Green Plum Cleanser, the 345 Relief Cream Mist, the 345 Whitening Cream and Relief Sun: Rice + Probiotics." },
       key: { ar: "Dr. Althea · Beauty of Joseon · ٤ قطع", en: "Dr. Althea · Beauty of Joseon · 4 pieces" },
       how: { ar: "غسول، بخاخ، كريم، ثم واقي الشمس صباحًا.", en: "Cleanser, mist, cream, then sunscreen in the morning." },
-      price: 34, compareAt: 46,
+      price: 34, compareAt: 47,
       image: "assets/img/ai/bundle-4.jpg",
       hover: "assets/img/ai/hero.jpg",
       gallery: ["assets/img/ai/bundle-4.jpg", "assets/img/ai/mist.jpg", "assets/img/ai/cream.jpg", "assets/img/ai/cleanser.jpg", "assets/img/ai/sun.jpg"]

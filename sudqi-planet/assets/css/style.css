@@ -766,3 +766,17 @@ body.menu-open .top .head { color: var(--on-dark) !important; background: var(--
   .offer > * { transition: none !important; filter: none !important; transform: none !important; }
   .offer-ring, .offer-code { animation: none; }
 }
+
+/* ---------- WhatsApp: floating button + quick-view link ---------- */
+.wa-fab {
+  position: fixed; z-index: 80; inset-inline-start: clamp(16px, 2.4vw, 28px); bottom: calc(clamp(16px, 2.4vw, 28px) + env(safe-area-inset-bottom, 0px));
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--night); color: var(--pearl); box-shadow: 0 14px 34px -12px rgba(23, 21, 28, 0.5);
+  transition: transform 0.4s var(--ease), background 0.3s;
+}
+.wa-fab svg { width: 25px; height: 25px; }
+.wa-fab:hover { transform: translateY(-3px); background: var(--plum); }
+html.qv-open .wa-fab, body.menu-open .wa-fab { opacity: 0; pointer-events: none; }
+.qv-wa { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; }
+.qv-wa:hover { color: var(--plum); }
+@media (max-width: 760px) { .wa-fab { width: 50px; height: 50px; } }

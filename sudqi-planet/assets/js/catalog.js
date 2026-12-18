@@ -199,6 +199,9 @@
         (p.available === false
           ? '<span class="btn btn--dark is-off">' + bi({ ar: "نفدت الكمية", en: "Sold out" }) + "</span>"
           : '<a class="btn btn--dark qv-buy" href="' + esc(buyHref) + '"' + ext(buyHref) + ">" + bi({ ar: "اطلبي الآن", en: "Order now" }) + '<span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span></a>') +
+        (cfg.whatsapp ? '<a class="qv-wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(cfg.whatsapp) + "?text=" +
+          encodeURIComponent("مرحبًا، عندي سؤال عن " + (p.name.ar || p.name.en || "") + " · " + (p.name.en || "")) + '">' +
+          bi({ ar: "عندكِ سؤال؟ اسألينا على واتساب", en: "Questions? Ask us on WhatsApp" }) + "</a>" : "") +
       "</div>";
     drawer.querySelector(".qv-body").scrollTop = 0;
     document.documentElement.classList.add("qv-open");

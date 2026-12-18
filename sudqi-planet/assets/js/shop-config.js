@@ -15,6 +15,8 @@ window.SP_SHOP = {
   storefrontUrl: "https://v11yfp-xe.myshopify.com",
   apiVersion: "2025-01",
   currency: { ar: "د.أ", en: "JOD" },
+  // WhatsApp (international format, digits only): floating button, footer and "ask about this product".
+  whatsapp: "962778378518",
 
   /* ---------- Opening offer ----------
      Shown once to each visitor in a pop-up, and in the announcement bar.

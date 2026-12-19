@@ -26,7 +26,13 @@ window.SP_SHOP = {
      in total" = 20, "Limit to one use per customer").
      The live "codes left" count comes from /api/offer (tools/_worker.js);
      without it the offer shows without a count. Set active: false to end it. */
-  offer: { active: true, code: "PLANET20", percent: 10, limit: 20 },
+  offer: {
+    active: true, code: "PLANET20", percent: 10, limit: 20,
+    // the code works on single products only; packages keep their own saving
+    singlesOnly: true,
+    // free gift with every order that uses the code (packed by hand)
+    gift: { ar: "مرطّب الشفاه Labello الأصلي", en: "an original Labello lip balm" }
+  },
 
   /* ---------- Hero ----------
      The landing hero is assets/img/ai/hero.jpg (desktop) and hero-m.jpg (phones);
@@ -89,7 +95,7 @@ window.SP_SHOP = {
       },
       key: { ar: "نياسيناميد · بانثينول · خلاصة التين الشوكي", en: "Niacinamide · Panthenol · Prickly pear extract" },
       how: { ar: "ضعي كمية صغيرة كآخر خطوة في روتين الصباح والمساء.", en: "Apply a small amount as the last step, morning and night." },
-      price: 9,
+      price: 10,
       image: "assets/img/ai/cream.jpg",
       hover: "assets/img/ai/cream-2.jpg",
       gallery: ["assets/img/ai/cream.jpg", "assets/img/ai/cream-2.jpg", "assets/img/ai/cream-3.jpg"]
@@ -195,7 +201,7 @@ window.SP_SHOP = {
       desc: { ar: "نظّفي بغسول البرقوق الأخضر، وفتّحي ووحّدي لون البشرة بكريم ٣٤٥، واحميها بواقي الشمس بالأرز والبروبيوتيك.", en: "Cleanse with the Green Plum Cleanser, brighten and even out tone with the 345 Whitening Cream, and protect with Relief Sun: Rice + Probiotics." },
       key: { ar: "Dr. Althea · Beauty of Joseon · ٣ قطع", en: "Dr. Althea · Beauty of Joseon · 3 pieces" },
       how: { ar: "غسول، ثم كريم، ثم واقي الشمس صباحًا.", en: "Cleanser, then cream, then sunscreen in the morning." },
-      price: 29, compareAt: 34,
+      price: 29, compareAt: 35,
       image: "assets/img/ai/bundle-2.jpg",
       hover: "assets/img/ai/cream.jpg",
       gallery: ["assets/img/ai/bundle-2.jpg", "assets/img/ai/cleanser.jpg", "assets/img/ai/cream.jpg", "assets/img/ai/sun.jpg"]
@@ -212,7 +218,7 @@ window.SP_SHOP = {
       desc: { ar: "الروتين الكامل في علبة واحدة مغلّفة كهدية: غسول البرقوق الأخضر، وبخاخ الكريم ٣٤٥، وكريم ٣٤٥ للتفتيح، وواقي الشمس بالأرز والبروبيوتيك.", en: "The whole routine in one gift-wrapped box: the Green Plum Cleanser, the 345 Relief Cream Mist, the 345 Whitening Cream and Relief Sun: Rice + Probiotics." },
       key: { ar: "Dr. Althea · Beauty of Joseon · ٤ قطع", en: "Dr. Althea · Beauty of Joseon · 4 pieces" },
       how: { ar: "غسول، بخاخ، كريم، ثم واقي الشمس صباحًا.", en: "Cleanser, mist, cream, then sunscreen in the morning." },
-      price: 34, compareAt: 47,
+      price: 34, compareAt: 48,
       image: "assets/img/ai/bundle-4.jpg",
       hover: "assets/img/ai/hero.jpg",
       gallery: ["assets/img/ai/bundle-4.jpg", "assets/img/ai/mist.jpg", "assets/img/ai/cream.jpg", "assets/img/ai/cleanser.jpg", "assets/img/ai/sun.jpg"]

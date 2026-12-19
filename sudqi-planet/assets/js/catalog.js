@@ -40,6 +40,12 @@
       ' <span class="save">' + bi({ ar: "وفّري " + money(save, p.currencyCode, "ar"), en: "Save " + money(save, p.currencyCode, "en") }) + "</span>";
   }
 
+  // Packages don't take the offer code (they keep their own saving).
+  function noOffer(p) {
+    var o = cfg.offer || {};
+    return o.singlesOnly && (p.collections || []).indexOf("packages") !== -1 ? " data-no-offer" : "";
+  }
+
   /* ---------- product card ---------- */
   function card(p, i) {
     var viewHref = p.url || (!connected && storeBase() ? storeBase() + "/products/" + encodeURIComponent(p.handle) : "#");
@@ -57,7 +63,7 @@
           (p.badge ? '<span class="pc-badge">' + bi(p.badge) + "</span>" : "") +
           (soldOut
             ? '<span class="pc-add is-off">' + bi({ ar: "نفدت الكمية", en: "Sold out" }) + "</span>"
-            : '<a class="pc-add" href="' + esc(buyHref) + '"' + ext(buyHref) + (buyHref === "#" ? " data-unlinked" : "") + ">" + bi({ ar: "اطلبي الآن", en: "Order now" }) + "<i></i></a>") +
+            : '<a class="pc-add" href="' + esc(buyHref) + '"' + ext(buyHref) + (buyHref === "#" ? " data-unlinked" : "") + noOffer(p) + ">" + bi({ ar: "اطلبي الآن", en: "Order now" }) + "<i></i></a>") +
         "</div>" +
         '<div class="pc-info">' +
           '<p class="pc-type">' + (p.brand ? '<span class="pc-brand">' + esc(p.brand) + "</span>" : "") + (p.type ? bi(p.type) : "") + "</p>" +
@@ -198,7 +204,7 @@
         "</dl>" +
         (p.available === false
           ? '<span class="btn btn--dark is-off">' + bi({ ar: "نفدت الكمية", en: "Sold out" }) + "</span>"
-          : '<a class="btn btn--dark qv-buy" href="' + esc(buyHref) + '"' + ext(buyHref) + ">" + bi({ ar: "اطلبي الآن", en: "Order now" }) + '<span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span></a>') +
+          : '<a class="btn btn--dark qv-buy" href="' + esc(buyHref) + '"' + ext(buyHref) + noOffer(p) + ">" + bi({ ar: "اطلبي الآن", en: "Order now" }) + '<span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5" /></svg></span></a>') +
         (cfg.whatsapp ? '<a class="qv-wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(cfg.whatsapp) + "?text=" +
           encodeURIComponent("مرحبًا، عندي سؤال عن " + (p.name.ar || p.name.en || "") + " · " + (p.name.en || "")) + '">' +
           bi({ ar: "عندكِ سؤال؟ اسألينا على واتساب", en: "Questions? Ask us on WhatsApp" }) + "</a>" : "") +

@@ -719,6 +719,7 @@ body.menu-open .top .head { color: var(--on-dark) !important; background: var(--
 .offer.in > :nth-child(7) { transition-delay: 0.72s; }
 .offer.in > :nth-child(8) { transition-delay: 0.78s; }
 .offer.in > :nth-child(9) { transition-delay: 0.85s; }
+.offer.in > :nth-child(10) { transition-delay: 0.9s; }
 
 /* orbit motif: a champagne ring with a moon travelling on it */
 .offer-ring { position: absolute; z-index: -1; width: 260px; height: 260px; inset-inline-end: -110px; top: -120px; border: 1px solid rgba(217, 196, 161, 0.35); border-radius: 50%; animation: offer-spin 18s linear infinite; }
@@ -733,6 +734,7 @@ body.menu-open .top .head { color: var(--on-dark) !important; background: var(--
 .offer-kick { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.06em; color: var(--champagne); text-transform: uppercase; }
 .offer-kick::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); }
 .offer-title { margin-top: 12px; font-size: clamp(28px, 3vw, 34px); line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; padding-inline-end: 24px; }
+.offer-gift { margin-top: 10px; font-size: 15px; color: var(--champagne); }
 .offer-line { margin-top: 10px; font-size: 14px; color: var(--on-dark-soft); line-height: 1.7; }
 /* the code sits on the brand's story template: pearl ground, repeating lilac planets */
 .offer-code {
@@ -780,3 +782,4 @@ html.qv-open .wa-fab, body.menu-open .wa-fab { opacity: 0; pointer-events: none;
 .qv-wa { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; }
 .qv-wa:hover { color: var(--plum); }
 @media (max-width: 760px) { .wa-fab { width: 50px; height: 50px; } }
+@media (max-width: 760px) { .announce p.ann-offer em { display: none; } }

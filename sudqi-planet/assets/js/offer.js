@@ -50,8 +50,8 @@
     barMsg = document.createElement("p");
     barMsg.className = "ann-offer";
     barMsg.innerHTML =
-      '<span class="ar">خصم ' + num(cfg.percent, "ar") + '٪ بالكود <b dir="ltr">' + cfg.code + "</b></span>" +
-      '<span class="en">' + cfg.percent + '% off with code <b dir="ltr">' + cfg.code + "</b></span>" +
+      '<span class="ar">خصم ' + num(cfg.percent, "ar") + "٪" + (cfg.gift ? " + هدية Labello" : "") + ' بالكود <b dir="ltr">' + cfg.code + "</b></span>" +
+      '<span class="en">' + cfg.percent + "% off" + (cfg.gift ? " + a Labello gift" : "") + ' with code <b dir="ltr">' + cfg.code + "</b></span>" +
       ' <em data-offer-left hidden></em>';
     var on = bar.querySelector("p.on");
     if (on) on.classList.remove("on");
@@ -62,7 +62,7 @@
   /* ---------- "Order now" carries the code into checkout ---------- */
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="/cart/"]');
-    if (!a || state.ended) return;
+    if (!a || state.ended || a.hasAttribute("data-no-offer")) return;
     try {
       var u = new URL(a.href);
       if (!u.searchParams.has("discount")) { u.searchParams.set("discount", cfg.code); a.href = u.toString(); }
@@ -87,8 +87,13 @@
       '<h2 class="offer-title" id="offer-title">' +
         '<span class="ar">خصم ' + num(cfg.percent, "ar") + "٪ لأول " + num(state.limit, "ar") + " طلب</span>" +
         '<span class="en">' + cfg.percent + "% off the first " + state.limit + " orders</span></h2>" +
-      '<p class="offer-line"><span class="ar">استخدمي الكود عند الطلب، أو اضغطي «اطلبي الآن» ويُطبَّق تلقائيًا.</span>' +
-        '<span class="en">Use the code at checkout, or tap “Order now” and it’s applied for you.</span></p>' +
+      (cfg.gift ? '<p class="offer-gift"><span class="ar">ومعه ' + cfg.gift.ar + " هدية مع طلبكِ.</span>" +
+        '<span class="en">Plus ' + cfg.gift.en + ", free with your order.</span></p>" : "") +
+      (cfg.singlesOnly
+        ? '<p class="offer-line"><span class="ar">على المنتجات الفردية، فالباقات عليها توفيرها الخاص. اضغطي «اطلبي الآن» ويُطبَّق الكود تلقائيًا.</span>' +
+          '<span class="en">On single products; packages already carry their own saving. Tap “Order now” and the code is applied for you.</span></p>'
+        : '<p class="offer-line"><span class="ar">استخدمي الكود عند الطلب، أو اضغطي «اطلبي الآن» ويُطبَّق تلقائيًا.</span>' +
+          '<span class="en">Use the code at checkout, or tap “Order now” and it’s applied for you.</span></p>') +
       '<div class="offer-code"><b dir="ltr">' + cfg.code + "</b>" +
         '<button type="button" data-offer-copy><span class="ar">انسخي</span><span class="en">Copy</span></button></div>' +
       '<div class="offer-dots" hidden aria-hidden="true">' + dots + "</div>" +

@@ -11,7 +11,7 @@
  *   OFFER                   KV namespace binding (the counter is stored there)
  *   SHOPIFY_WEBHOOK_SECRET  secret: the key shown under Shopify admin →
  *                           Settings → Notifications → Webhooks
- *   OFFER_CODE / OFFER_LIMIT / OFFER_PERCENT   optional, default PLANET20 / 20 / 10
+ *   OFFER_CODE / OFFER_LIMIT / OFFER_PERCENT   optional, default PLANET20 / 20 / 15
  *   OFFER_USED              optional: orders that used the code before the counter existed
  */
 export default {
@@ -37,7 +37,7 @@ function settings(env) {
   return {
     code: String(env.OFFER_CODE || "PLANET20").toUpperCase(),
     limit: parseInt(env.OFFER_LIMIT || "20", 10),
-    percent: parseInt(env.OFFER_PERCENT || "10", 10),
+    percent: parseInt(env.OFFER_PERCENT || "15", 10),
     base: parseInt(env.OFFER_USED || "0", 10) || 0,
   };
 }

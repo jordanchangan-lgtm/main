@@ -22,12 +22,12 @@ window.SP_SHOP = {
      Shown once to each visitor in a pop-up, and in the announcement bar.
      "Order now" adds the code to the Shopify checkout automatically.
      Shopify itself enforces the limit: create the code in Shopify admin →
-     Discounts (Percentage 10, "Limit number of times this discount can be used
+     Discounts (Percentage 15, "Limit number of times this discount can be used
      in total" = 20, "Limit to one use per customer").
      The live "codes left" count comes from /api/offer (tools/_worker.js);
      without it the offer shows without a count. Set active: false to end it. */
   offer: {
-    active: true, code: "PLANET20", percent: 10, limit: 20,
+    active: true, code: "PLANET20", percent: 15, limit: 20,
     // the code works on single products only; packages keep their own saving
     singlesOnly: true,
     // free gift with every order that uses the code (packed by hand)

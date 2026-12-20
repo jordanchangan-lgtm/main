@@ -16,6 +16,8 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SEEN = "sp-offer-seen";
+  // Once per visitor per version of the offer: a new percent, gift or code shows it again.
+  var VERSION = [cfg.code, cfg.percent, cfg.gift ? "gift" : "", cfg.singlesOnly ? "singles" : ""].join("|");
   var state = { left: null, limit: cfg.limit || 20, ended: false };
 
   function num(n, lang) { return n.toLocaleString(lang === "ar" ? "ar-EG" : "en"); }
@@ -120,9 +122,9 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
   function open() {
-    if (pop || state.ended || store(true) === cfg.code) return;
+    if (pop || state.ended || store(true) === VERSION) return;
     build();
-    store(false, cfg.code); // once per visitor, even if they never close it
+    store(false, VERSION); // once per visitor, even if they never close it
     requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add("in"); }); });
   }
   function close() {

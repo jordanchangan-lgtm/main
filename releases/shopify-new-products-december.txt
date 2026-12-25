@@ -1,0 +1,105 @@
+Use Claude in Chrome. In my open Shopify admin tab, add these 11 products. Report back exactly what you created.
+
+FOR EVERY PRODUCT:
+- Status: Active. Sales channels: Online Store AND Headless (both ticked; the website reads Headless).
+- Charge tax: no. Physical product: yes.
+- Inventory: track quantity. Ask me the stock for each one before saving; if I don't answer, set 10.
+- URL handle: Search engine listing -> Edit -> URL handle. It MUST be exactly the handle below (the website matches on it).
+- Images: Add media -> "Add from URL", paste each link in order (first = main photo).
+- Compare-at price: leave empty for the 7 single products.
+
+--- 7 SINGLE PRODUCTS ---
+
+1) Title: كريم الكولاجين الثلاثي
+   Handle: medicube-triple-collagen-cream
+   Vendor: medicube | Type: كريم للوجه · ٥٠ مل
+   Price: 16
+   Tags: new, medicube, hydration
+   Images: https://sudqiplanet.com/assets/img/ai/collagen.f4e87ddf.webp
+           https://sudqiplanet.com/assets/img/ai/collagen-2.50d3a2c3.webp
+
+2) Title: تونر الهارتليف ٧٧٪ المهدّئ
+   Handle: anua-heartleaf-77-soothing-toner
+   Vendor: Anua | Type: تونر · ٢٥٠ مل
+   Price: 14.5
+   Tags: new, anua, calm, hydration
+   Images: https://sudqiplanet.com/assets/img/ai/toner.5d849e5f.webp
+           https://sudqiplanet.com/assets/img/ai/toner-2.649873cd.webp
+
+3) Title: سيروم PDRN بالهيالورونيك ١٠٠
+   Handle: anua-pdrn-hyaluronic-acid-capsule-100-serum
+   Vendor: Anua | Type: سيروم · ٣٠ مل
+   Price: 15.5
+   Tags: new, anua, hydration
+   Images: https://sudqiplanet.com/assets/img/ai/pdrn.c0faea7e.webp
+           https://sudqiplanet.com/assets/img/ai/pdrn-2.2d3d77f1.webp
+
+4) Title: غسول الموتشي بالأرز والزوفا الزرقاء
+   Handle: arencia-fresh-blue-hyssop-rice-mochi-cleanser
+   Vendor: Arencia | Type: غسول · ١٢٠ غ
+   Price: 15.5
+   Tags: new, arencia, cleanse
+   Images: https://sudqiplanet.com/assets/img/ai/arencia.2a02e2e2.webp
+           https://sudqiplanet.com/assets/img/ai/arencia-2.b80aefe9.webp
+
+5) Title: بوستر فيتامين C
+   Handle: arencia-vitamin-c-booster-shot
+   Vendor: Arencia | Type: مرطّب للوجه والعين · ٣٠ مل
+   Price: 17
+   Tags: new, arencia, bright
+   Images: https://sudqiplanet.com/assets/img/ai/vitc.d16965d4.webp
+           https://sudqiplanet.com/assets/img/ai/vitc-2.1639d294.webp
+
+6) Title: زيت الشعر فينو بريميوم تاتش
+   Handle: fino-premium-touch-hair-oil
+   Vendor: fino | Type: زيت للشعر · ٧٠ مل
+   Price: 14.5
+   Tags: new, fino, hair
+   Images: https://sudqiplanet.com/assets/img/ai/fino-oil.23c30d62.webp
+           https://sudqiplanet.com/assets/img/ai/fino-oil-2.0d81f775.webp
+
+7) Title: ماسك الشعر فينو بريميوم تاتش
+   Handle: fino-premium-touch-hair-mask
+   Vendor: fino | Type: ماسك للشعر · ٢٣٠ غ
+   Price: 14.5
+   Tags: new, fino, hair
+   Images: https://sudqiplanet.com/assets/img/ai/fino-mask.7f246473.webp
+           https://sudqiplanet.com/assets/img/ai/fino-mask-2.ef2159a4.webp
+
+--- 4 PACKAGES (price + compare-at price) ---
+
+8) Title: باقة فينو للشعر
+   Handle: package-fino-hair
+   Vendor: Sudqi Planet | Type: زيت الشعر + ماسك الشعر
+   Price: 25 | Compare-at price: 29
+   Tags: package, hair
+   Images: https://sudqiplanet.com/assets/img/ai/bundle-fino.d093de0c.webp
+
+9) Title: باقة Arencia للنظافة والإشراقة
+   Handle: package-arencia
+   Vendor: Sudqi Planet | Type: غسول الموتشي + بوستر فيتامين C
+   Price: 26 | Compare-at price: 32.5
+   Tags: package
+   Images: https://sudqiplanet.com/assets/img/ai/bundle-arencia.b63e1a37.webp
+
+10) Title: باقة التونر والسيروم والكريم
+   Handle: package-glow-trio
+   Vendor: Sudqi Planet | Type: تونر Anua + سيروم PDRN + كريم الكولاجين
+   Price: 30.5 | Compare-at price: 46
+   Tags: package, hydration
+   Images: https://sudqiplanet.com/assets/img/ai/bundle-glow.ad5a79d8.webp
+
+11) Title: باقة Anua
+   Handle: package-anua
+   Vendor: Sudqi Planet | Type: تونر الهارتليف + سيروم PDRN
+   Price: 25 | Compare-at price: 30
+   Tags: package, calm
+   Images: https://sudqiplanet.com/assets/img/ai/bundle-anua.0412d495.webp
+
+--- THEN THE DISCOUNT ---
+12) Discounts -> open PLANET20 (15%):
+    a) Change the discount code from PLANET20 to S2DQI (same discount, just the code name; keep its usage history).
+    b) Applies to: Specific products -> ADD the 7 single products above (1 to 7), keeping the 5 already there. Do NOT add any package.
+    c) Change nothing else (15%, 19 total uses left, one per customer, no combinations). Save and confirm it is Active.
+
+Report: the 11 products with handle, price, compare-at, status and channels, and the discount code name (S2DQI) and its final product list (should be 12 single products, 0 packages).

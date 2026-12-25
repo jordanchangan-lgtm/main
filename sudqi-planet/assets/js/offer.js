@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sudqi Planet — opening offer (PLANET20)
+   Sudqi Planet — opening offer (S2DQI)
    · a pop-up shown once to each visitor, with the code, a copy button and
      how many of the codes are left;
    · a message at the front of the announcement bar;

@@ -27,7 +27,7 @@ window.SP_SHOP = {
      The live "codes left" count comes from /api/offer (tools/_worker.js);
      without it the offer shows without a count. Set active: false to end it. */
   offer: {
-    active: true, code: "PLANET20", percent: 15, limit: 20,
+    active: true, code: "S2DQI", percent: 15, limit: 20,
     // the code works on single products only; packages keep their own saving
     singlesOnly: true,
     // free gift with every order that uses the code (packed by hand)

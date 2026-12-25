@@ -71,17 +71,33 @@
   <main>
     <!-- ============================= Hero ============================= -->
     <section class="hero hero--light" aria-label="Sudqi Planet">
-      <figure class="hero-media" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 760px)" srcset="assets/img/ai/hero-m.jpg" />
-          <img src="assets/img/ai/hero.jpg" alt="" fetchpriority="high" />
+      <figure class="hero-media" aria-hidden="true" data-hero-slides>
+        <picture class="hs on" data-brand="Anua">
+          <source media="(max-width: 760px)" srcset="assets/img/ai/hero-anua-m.jpg" />
+          <img src="assets/img/ai/hero-anua.jpg" alt="" fetchpriority="high" />
+        </picture>
+        <picture class="hs" data-brand="medicube">
+          <source media="(max-width: 760px)" data-srcset="assets/img/ai/hero-medicube-m.jpg" />
+          <img data-src="assets/img/ai/hero-medicube.jpg" alt="" />
+        </picture>
+        <picture class="hs" data-brand="Arencia">
+          <source media="(max-width: 760px)" data-srcset="assets/img/ai/hero-arencia-m.jpg" />
+          <img data-src="assets/img/ai/hero-arencia.jpg" alt="" />
+        </picture>
+        <picture class="hs" data-brand="fino">
+          <source media="(max-width: 760px)" data-srcset="assets/img/ai/hero-fino-m.jpg" />
+          <img data-src="assets/img/ai/hero-fino.jpg" alt="" />
+        </picture>
+        <picture class="hs" data-brand="">
+          <source media="(max-width: 760px)" data-srcset="assets/img/ai/hero-m.jpg" />
+          <img data-src="assets/img/ai/hero.jpg" alt="" />
         </picture>
       </figure>
       <div class="hero-grain" aria-hidden="true"></div>
 
       <div class="wrap hero-in">
         <div class="hero-copy">
-          <p class="ent" style="--d:.9s"><span class="hero-kicker"><span class="ar">وصل حديثًا إلى كوكبنا</span><span class="en">Just landed on our planet</span></span></p>
+          <p class="ent" style="--d:.9s"><span class="hero-kicker"><span class="ar">وصل حديثًا إلى كوكبنا</span><span class="en">Just landed on our planet</span><b class="hero-kb" data-hero-brand dir="ltr">Anua</b></span></p>
           <h1 class="hero-title" data-hero-title data-split style="--d:1s"><span class="ar">عناية في مدار</span><span class="en">Care, in orbit.</span></h1>
           <p class="hero-text ent" style="--d:1.5s">
             <span class="ar">عناية مختارة من حول العالم لبشرةٍ <span class="cyc" data-cycle="ناعمة|مشرقة|مرتاحة|تشبهكِ"></span></span>

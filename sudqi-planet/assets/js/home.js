@@ -28,6 +28,32 @@
       vids.forEach(function (v) { if (document.hidden) v.pause(); else if (!reduce && v.offsetParent) v.play().catch(function () {}); });
     });
   }
+  /* ---------- Hero: new arrivals cross-fade one after another ---------- */
+  var hs = document.querySelector("[data-hero-slides]");
+  if (hs) {
+    var slides = [].slice.call(hs.querySelectorAll(".hs"));
+    var kb = document.querySelector("[data-hero-brand]");
+    var cur = 0;
+    var wake = function () {
+      slides.forEach(function (sl) {
+        sl.querySelectorAll("[data-srcset]").forEach(function (x) { x.srcset = x.getAttribute("data-srcset"); x.removeAttribute("data-srcset"); });
+        sl.querySelectorAll("img[data-src]").forEach(function (x) { x.src = x.getAttribute("data-src"); x.removeAttribute("data-src"); });
+      });
+    };
+    var go = function () {
+      slides[cur].classList.remove("on");
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add("on");
+      if (kb) { kb.classList.add("out"); setTimeout(function () { kb.textContent = slides[cur].getAttribute("data-brand") || ""; kb.classList.remove("out"); }, 500); }
+    };
+    if (slides.length > 1) {
+      window.addEventListener("load", function () {
+        wake();
+        setTimeout(function () { setInterval(function () { if (!document.hidden) go(); }, 4500); }, 3000);
+      });
+    }
+  }
+
   var heroTitle = document.querySelector("[data-hero-title]");
   if (heroTitle) setTimeout(function () { heroTitle.classList.add("in"); }, 200);
 

@@ -92,8 +92,8 @@ def main():
     for page in PAGES:
         html = rewrite(texts[page])
         if page == "index.html":
-            hero = renames.get("assets/img/ai/hero.jpg")
-            hero_m = renames.get("assets/img/ai/hero-m.jpg")
+            hero = renames.get("assets/img/ai/hero-anua.jpg")
+            hero_m = renames.get("assets/img/ai/hero-anua-m.jpg")
             if hero and hero_m:
                 preload = (
                     '<link rel="preload" as="image" href="%s" media="(min-width: 761px)" fetchpriority="high" />\n'

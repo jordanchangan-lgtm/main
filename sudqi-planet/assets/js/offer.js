@@ -16,13 +16,13 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SEEN = "sp-offer-seen";
-  // Once per visitor per version of the offer: a new percent, gift or code shows it again.
+  // Every time the website is opened (once per visit, not on every page of the same visit).
   var VERSION = [cfg.code, cfg.percent, cfg.gift ? "gift" : "", cfg.singlesOnly ? "singles" : ""].join("|");
   var state = { left: null, limit: cfg.limit || 20, ended: false };
 
   function num(n, lang) { return n.toLocaleString(lang === "ar" ? "ar-EG" : "en"); }
   function store(get, val) {
-    try { if (get) return localStorage.getItem(SEEN); localStorage.setItem(SEEN, val); } catch (e) { return null; }
+    try { if (get) return sessionStorage.getItem(SEEN); sessionStorage.setItem(SEEN, val); } catch (e) { return null; }
   }
 
   /* ---------- the count ---------- */
@@ -85,15 +85,15 @@
     pop.innerHTML =
       '<button class="offer-x" type="button" data-offer-close aria-label="Close"><span></span><span></span></button>' +
       '<div class="offer-ring" aria-hidden="true"><i></i></div>' +
-      '<p class="offer-kick"><span class="ar">هدية الافتتاح</span><span class="en">Opening gift</span></p>' +
+      '<p class="offer-kick"><span class="ar">كود خصم الافتتاح</span><span class="en">Opening discount code</span></p>' +
       '<h2 class="offer-title" id="offer-title">' +
         '<span class="ar">خصم ' + num(cfg.percent, "ar") + "٪ لأول " + num(state.limit, "ar") + " طلب</span>" +
         '<span class="en">' + cfg.percent + "% off the first " + state.limit + " orders</span></h2>" +
       (cfg.gift ? '<p class="offer-gift"><span class="ar">ومعه ' + cfg.gift.ar + " هدية مع طلبكِ.</span>" +
         '<span class="en">Plus ' + cfg.gift.en + ", free with your order.</span></p>" : "") +
       (cfg.singlesOnly
-        ? '<p class="offer-line"><span class="ar">على المنتجات الفردية، فالباقات عليها توفيرها الخاص. اضغطي «اطلبي الآن» ويُطبَّق الكود تلقائيًا.</span>' +
-          '<span class="en">On single products; packages already carry their own saving. Tap “Order now” and the code is applied for you.</span></p>'
+        ? '<p class="offer-line"><span class="ar">الكود ' + cfg.code + ' يخصم ' + num(cfg.percent, "ar") + '٪ من سعر كل منتج فردي (الباقات عليها توفيرها الخاص). اضغطي «اطلبي الآن» ويُطبَّق الكود تلقائيًا عند الدفع.</span>' +
+          '<span class="en">Code ' + cfg.code + ' takes ' + cfg.percent + '% off every single product (packages already carry their own saving). Tap “Order now” and it is applied at checkout for you.</span></p>'
         : '<p class="offer-line"><span class="ar">استخدمي الكود عند الطلب، أو اضغطي «اطلبي الآن» ويُطبَّق تلقائيًا.</span>' +
           '<span class="en">Use the code at checkout, or tap “Order now” and it’s applied for you.</span></p>') +
       '<div class="offer-code"><b dir="ltr">' + cfg.code + "</b>" +
@@ -124,7 +124,7 @@
   function open() {
     if (pop || state.ended || store(true) === VERSION) return;
     build();
-    store(false, VERSION); // once per visitor, even if they never close it
+    store(false, VERSION); // once per visit
     requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add("in"); }); });
   }
   function close() {

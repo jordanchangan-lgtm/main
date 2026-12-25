@@ -137,6 +137,14 @@
   function merge(shopify) {
     var local = {};
     (cfg.products || []).forEach(function (p) { local[p.handle] = p; });
+    var inShop = {};
+    shopify.forEach(function (s) { inShop[s.handle] = true; });
+    // Products listed here but not yet added in Shopify still show; "Order now"
+    // opens WhatsApp with the product name until Shopify has them.
+    var pending = (cfg.products || []).filter(function (p) { return !inShop[p.handle]; }).map(function (p) {
+      var msg = "مرحبًا، بدي أطلب: " + (p.name && p.name.ar || p.handle);
+      return Object.assign({}, p, { buyUrl: cfg.whatsapp ? "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(msg) : null });
+    });
     return shopify.map(function (s) {
       var l = local[s.handle];
       if (!l) return s;
@@ -151,7 +159,7 @@
         url: s.url,
         buyUrl: s.buyUrl
       });
-    });
+    }).concat(pending);
   }
 
   function load() {

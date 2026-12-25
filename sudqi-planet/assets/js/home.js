@@ -53,7 +53,9 @@
       SP.revealCards(pk);
     }
     var bestRail = document.getElementById("best-rail");
-    if (newRail) fill(newRail, news);
+    // "Just landed": products marked `fresh` in shop-config.js (newest first)
+    var fresh = products.filter(function (p) { return p.fresh; });
+    if (newRail) { if (fresh.length) fill(newRail, fresh); else newRail.closest("section").hidden = true; }
     if (bestRail) fill(bestRail, best);
 
     // New in / Bestsellers tabs
